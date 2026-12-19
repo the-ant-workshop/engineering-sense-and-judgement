@@ -1,0 +1,5 @@
+--- a/environments/prod.tfvars
++++ b/environments/prod.tfvars
+@@ -1 +1,2 @@
+ replicas = 3
++log_level = "info"

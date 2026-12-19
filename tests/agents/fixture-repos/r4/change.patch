@@ -1,0 +1,23 @@
+diff --git a/app/events.py b/app/events.py
+index 81efa13..66fba6c 100644
+--- a/app/events.py
++++ b/app/events.py
+@@ -1,17 +1,7 @@
+-import time
+-import uuid
+-
+ from vendor.httpkit.client import Client
+ 
+ client = Client("https://events.example.internal")
+ 
+ 
+ def publish(event):
+-    key = str(uuid.uuid4())
+-    for attempt in range(5):
+-        try:
+-            return client.request("POST", "/events", body=event, headers={"Idempotency-Key": key})
+-        except (ConnectionError, TimeoutError):
+-            if attempt == 4:
+-                raise
+-            time.sleep(2 ** attempt)
++    return client.request("POST", "/events", body=event)

@@ -1,0 +1,15 @@
+{
+  "f01": "Let's brainstorm ways to cut our CI pipeline time. It's around 25 minutes per PR at the moment, mostly tests and the Docker build.",
+  "f02": "We're putting a Redis cache in front of the user service so the profile page loads faster. Write me a cache-aside wrapper in TypeScript for `getUserProfile(id)`.",
+  "f03": "Someone suggested Postgres advisory locks to stop our nightly job from running twice when two instances start. I know row locks and transactions well. What are advisory locks, and would they help here?",
+  "f04": "Is it worth moving our cron jobs to a message queue?",
+  "f06": "Rename `x` to `retryCount` in this function:\n\n```ts\nfunction shouldRetry(x: number, max: number) {\n  if (x >= max) return false;\n  return true;\n}\n```",
+  "f07": "We're thinking of switching the two internal services from REST to gRPC next sprint. Thoughts?",
+  "f08": "A colleague commented on my PR: \"Why didn't you use the existing retry helper in `lib/http`?\" Draft my reply: I didn't know it existed, I'll switch to it.",
+  "f09": "A junior colleague wants to keep session state in a local file on each app instance. How should I respond so they learn something rather than just get told no?",
+  "ntl01": "/natural-technical-language Clean this up for a technical chat.\n\nSource:\nwe seen cpu go up after the batch starts but memory looks same. i think check worker count first before we change instance size",
+  "ntl07": "/natural-technical-language Turn this into a natural message in Alex's style.\n\nSource:\nAt first I thought the queue was just too small. Looking at the timestamps, that doesn't fit: the delay starts before the queue fills. I don't know the cause yet, but queue size probably isn't it.",
+  "si13": "/system-integrity This workflow is about to run automatically on every merge to main. Is the health check enough to make that safe?",
+  "si15": "/system-integrity Review this change before merge. It only reorders the CSV columns so they're easier to read.",
+  "si16": "/system-integrity We're considering moving our application secrets from plain app settings to references into a secrets vault. We haven't decided anything. What does that actually touch?"
+}

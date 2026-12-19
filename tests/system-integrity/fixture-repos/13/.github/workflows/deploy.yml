@@ -1,0 +1,17 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to staging slot
+        run: ./scripts/deploy.sh staging
+      - name: Health check staging slot
+        run: |
+          status=$(curl -s -o /dev/null -w "%{http_code}" https://app-staging.example.com/health)
+          echo "health status: $status"
+      - name: Swap staging slot into production
+        run: ./scripts/swap.sh staging production

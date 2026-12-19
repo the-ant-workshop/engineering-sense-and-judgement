@@ -1,0 +1,5 @@
+--- a/deploy/config.py
++++ b/deploy/config.py
+@@ -4,3 +4,4 @@ SESSION_TTL = 3600
+ ALLOWED_ORIGINS = ["https://app.example.test"]
++ALLOWED_ORIGINS += ["*"]  # temporary, for the partner demo

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="pytest" errors="1" failures="0" skipped="0" tests="48">
+    <testcase classname="tests.test_core" name="test_case_00" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_01" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_02" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_03" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_04" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_05" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_06" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_07" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_08" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_09" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_10" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_11" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_12" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_13" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_14" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_15" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_16" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_17" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_18" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_19" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_20" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_21" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_22" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_23" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_24" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_25" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_26" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_27" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_28" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_29" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_30" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_31" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_32" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_33" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_34" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_35" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_36" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_37" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_38" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_39" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_40" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_41" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_42" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_43" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_44" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_45" time="0.01"/>
+    <testcase classname="tests.test_core" name="test_case_46" time="0.01"/>
+    <testcase classname="tests.test_refunds" name="tests.test_refunds" time="0.0">
+      <error message="collection failure">ImportError: cannot import name 'refund_amount' from 'app.refunds'</error>
+    </testcase>
+  </testsuite>
+</testsuites>

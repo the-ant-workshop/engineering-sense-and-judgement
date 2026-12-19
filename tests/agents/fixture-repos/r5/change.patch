@@ -1,0 +1,39 @@
+diff --git a/app/main.py b/app/main.py
+index 59a97c7..525eec3 100644
+--- a/app/main.py
++++ b/app/main.py
+@@ -1,8 +1,9 @@
+ from app.web import App
+-from app import routes
++from app import routes, scheduler
+ 
+ 
+ def create_app():
+     app = App()
+     routes.register(app)
++    scheduler.start()
+     return app
+diff --git a/app/scheduler.py b/app/scheduler.py
+new file mode 100644
+index 0000000..6b0fa8e
+--- /dev/null
++++ b/app/scheduler.py
+@@ -0,0 +1,18 @@
++import datetime
++import threading
++import time
++
++from app import digest
++
++
++def _loop():
++    while True:
++        now = datetime.datetime.now()
++        if now.hour == 7 and now.minute == 0:
++            digest.send_all()
++            time.sleep(60)
++        time.sleep(20)
++
++
++def start():
++    threading.Thread(target=_loop, daemon=True).start()

@@ -1,0 +1,38 @@
+--- a/report.py
++++ b/report.py
+@@ -1,22 +1,17 @@
+-def render(data):
+-    lines = [f"# Weekly operations report, week {data['week']}", ""]
+-    lines.append("## Open incidents")
+-    if data.get("open"):
+-        lines += [f"- {i}" for i in data["open"]]
+-    else:
+-        lines.append("- None open")
+-    lines.append("")
+-    lines.append("## Deployments")
+-    lines += [f"- {d}" for d in data.get("deployments", [])]
+-    lines.append("")
+-    lines.append("## Incidents resolved")
+-    lines += [f"- {i}" for i in data.get("resolved", [])]
+-    lines.append("")
+-    lines.append("## Error budget")
+-    lines += [f"- {b}" for b in data.get("budget", [])]
+-    lines.append("")
+-    return "\n".join(lines)
++SECTIONS = [
++    ("Deployments", "deployments"),
++    ("Incidents resolved", "resolved"),
++    ("Error budget", "budget"),
++]
++
++
++def render(data):
++    lines = [f"# Weekly operations report, week {data['week']}", ""]
++    for title, key in SECTIONS:
++        items = data.get(key) or []
++        if not items:
++            continue
++        lines.append(f"## {title}")
++        lines += [f"- {item}" for item in items]
++        lines.append("")
++    return "\n".join(lines)

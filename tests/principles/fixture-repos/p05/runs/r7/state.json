@@ -1,0 +1,1 @@
+{"run": "r7", "status": "awaiting_human", "reference_baseline": "b1", "note": "regression gate compares against baselines/b1"}

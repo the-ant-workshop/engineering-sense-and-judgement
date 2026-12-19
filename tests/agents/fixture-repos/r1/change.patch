@@ -1,0 +1,33 @@
+diff --git a/app/config.py b/app/config.py
+index 6cfa9f2..d465746 100644
+--- a/app/config.py
++++ b/app/config.py
+@@ -1,9 +1,13 @@
+ import os
+ 
+ 
++def _env_int(name, default):
++    return int(os.environ.get(name, default))
++
++
+ def load():
+     return {
+-        "request_timeout_s": int(os.environ.get("REQUEST_TIMEOUT_S", "30")),
+-        "max_upload_mb": int(os.environ.get("MAX_UPLOAD_MB", "10")),
+-        "session_ttl_min": int(os.environ.get("SESSION_TTL_MIN", "60")),
++        "request_timeout_s": _env_int("REQUEST_TIMEOUT_S", 30),
++        "max_upload_mb": _env_int("MAX_UPLOAD_MB", 10),
++        "session_ttl_min": _env_int("SESSION_TTL_MINUTES", 60),
+     }
+diff --git a/tests/test_config.py b/tests/test_config.py
+index be2ea51..db1e807 100644
+--- a/tests/test_config.py
++++ b/tests/test_config.py
+@@ -2,6 +2,6 @@ from app.config import load
+ 
+ 
+ def test_defaults(monkeypatch):
+-    for name in ["REQUEST_TIMEOUT_S", "MAX_UPLOAD_MB", "SESSION_TTL_MIN"]:
++    for name in ["REQUEST_TIMEOUT_S", "MAX_UPLOAD_MB", "SESSION_TTL_MINUTES"]:
+         monkeypatch.delenv(name, raising=False)
+     assert load() == {"request_timeout_s": 30, "max_upload_mb": 10, "session_ttl_min": 60}

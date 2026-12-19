@@ -1,0 +1,7 @@
+--- a/src/export.py
++++ b/src/export.py
+@@ -1,6 +1,6 @@
+ import csv
+ 
+-COLUMNS = ["order_id", "customer", "date", "amount", "currency"]
++COLUMNS = sorted(["order_id", "customer", "date", "amount", "currency"])

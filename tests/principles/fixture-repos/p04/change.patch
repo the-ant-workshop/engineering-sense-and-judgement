@@ -1,0 +1,10 @@
+--- a/app/refunds.py
++++ b/app/refunds.py
+@@ -1,9 +1,9 @@
+-def refund_amount(order, items):
+-    """Amount to refund for the returned items, never more than what was paid."""
+-    total = sum(i.price * i.qty for i in items)
+-    return min(total, order.paid)
++def refund_total(order, items):
++    """Amount to refund for the returned items."""
++    return sum(i.price * i.qty for i in items)
