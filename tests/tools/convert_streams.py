@@ -1,5 +1,5 @@
-"""Convert raw `claude -p --output-format stream-json --verbose` streams (*.jsonl) into run records shaped like
-run_fixtures.py output, for runs that drive the CLI directly (for example `--agent` isolation checks).
+"""Convert raw `claude -p --output-format stream-json --verbose` streams (*.jsonl) into run records in the historical
+runners' record format (docs/evaluation/README.md#case-format), for runs that drive the CLI directly (for example `--agent` isolation checks).
 Usage: python3 -I convert_streams.py <streams_dir> <out_dir>. Fill in each record's prompt, then redact with export_runs.py."""
 import json, os, sys
 

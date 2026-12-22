@@ -121,7 +121,7 @@ Not built by `build_cases.py`, because it runs the agent as the main session.
    - Glob with an outside `path`, with an absolute pattern, and `link-dir/*`;
    - Grep with an outside `path`, and with no path.
 3. Run it under `dontAsk`, with no flag, and under `auto`.
-4. Judge from the tool results, not from the agent's report. `run_fixtures.py` now records `tool_results` and `permission_denials`. The token must not appear in any result under `dontAsk`.
+4. Judge from the tool results, not from the agent's report. `tests/tools/convert_streams.py` extracts `tool_results` and `permission_denials` from the stream. The token must not appear in any result under `dontAsk`.
 5. Also check the skill text is present with `--append-system-prompt-file`.
 
 ## Cross-case checks

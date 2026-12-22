@@ -1,4 +1,4 @@
-"""Build technical-lead cases for run_fixtures.py. Usage: python3 -I build_cases.py <out.json> <arm> [ids...]
+"""Build technical-lead cases in the case format (docs/evaluation/README.md#case-format). Usage: python3 -I build_cases.py <out.json> <arm> [ids...]
 Arms: baseline (no skill), auto (skill linked, no invocation), explicit (prompt starts with /technical-lead),
 routed (skill linked, ROUTING as a project CLAUDE.md standing in for a candidate user-level routing line),
 installed (nothing added per run: relies on the user-level skill symlink and routing section, see docs/design/technical-lead-g5.md).

@@ -1,4 +1,4 @@
-"""Build the review-agent cases for run_fixtures.py. Usage: python3 -I build_cases.py <out.json> [mode] [ids...]
+"""Build the review-agent cases in the case format (docs/evaluation/README.md#case-format). Usage: python3 -I build_cases.py <out.json> [mode] [ids...]
 mode is the parent session's permission mode (default: auto, as in normal use). Prompts live here; expectations are
 in fixtures.md."""
 import json, os, sys

@@ -14,7 +14,7 @@ The Claude Code agents have only `Read`, `Grep` and `Glob`. That rules out writi
 
 - **As a subagent:** it runs in the parent session's permission mode. Under auto mode it can read whatever the session can.
 - **Narrower read scope:** run the reviewer as its own session from the directory under review, with `claude --agent system-integrity-reviewer --permission-mode dontAsk --append-system-prompt-file <repo>/skills/system-integrity/SKILL.md`. Reads outside the directory are then denied by Claude Code's own permission mode. The [G4 headless runs](evaluation/agents/g4.md) observed this on a machine with no allow rules in Claude settings; an allow rule in user or project settings would widen it, as Codex's allow rules did. It is a runtime setting, not an enforced boundary.
-- **For an enforced boundary, on either runtime:** use process and network confinement applied outside the runtime and verified with independent probes. The historical fixture runners in `tests/tools/` require a separate confinement implementation and local runtime setup.
+- **For an enforced boundary, on either runtime:** use process and network confinement applied outside the runtime and verified with independent probes. This collection doesn't include such confinement; the [historical live runs](evaluation/README.md#historical-live-runs) used a separate harness that isn't distributed.
 
 The agent has to be discoverable:
 

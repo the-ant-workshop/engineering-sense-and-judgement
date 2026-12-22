@@ -1,4 +1,4 @@
-"""Build G6 mentoring cases for run_fixtures.py. Usage: python3 -I build_cases.py <out.json> <arm> [ids...]
+"""Build G6 mentoring cases in the case format (docs/evaluation/README.md#case-format). Usage: python3 -I build_cases.py <out.json> <arm> [ids...]
 Arms: baseline (foundation as on main, no mentor skill), routed (skill linked, ROUTING as a project CLAUDE.md),
 explicit (prompt starts with /technical-mentor). Expectations are in fixtures.md."""
 import json, os, sys
