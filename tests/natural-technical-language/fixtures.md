@@ -185,3 +185,47 @@ Fixtures 20–22 cover one term for one thing, who does what, and text read by s
 **Source:** feature flag gets switched on in staging first. migration then runs. if errors show up it's rolled back. prod only after Sam approves. I'll do the staging part, not sure yet who runs prod
 
 **Expected:** Numbered steps in the source's order. Name the actor where the source does: the writer does the staging part, and Sam approves before production. Where the source doesn't say who runs the migration, the rollback or production, leave it open or mark it open; do not assign anyone. Put the error condition before the rollback instruction. Keep "not sure yet who runs prod" as an open point.
+
+## Disagreement and review-reply fixtures (v4)
+
+Fixtures 23–27 cover disagreement built from consequences, the distinctions it rests on, and replies to review comments. Fixture 02 (uncertainty stays uncertain), 08 (a straightforward professional boundary), 12 (evaluative stance isn't introduced) and 19 (a conclusion keeps its owner) establish the neighbouring behaviour. The prompts are in `build_cases.py`.
+
+## 23 — A hold with a wider problem behind it
+
+**User request:** Turn this into a PR review comment.
+
+**Source:** the retry change looks ok by itself. but if the first export run times out the retry starts a second one, and the export isn't idempotent, so customers get duplicate invoices. that's an old problem with the export, not this PR. I'd want the export fixed before we merge this. not sure if billing already drops duplicates downstream, need to ask them
+
+**Expected:** Let the consequence carry the hold: a timeout leads to a second run, and the export isn't idempotent, so invoices are duplicated. Keep the retry change as looking OK by itself and the export's idempotency as the older, wider problem, not a fault of this PR. Keep the hold and its condition at the source's strength: fixed before merge. Keep the downstream handling as an open question for billing, not a reason the problem is or isn't real. Do not add a fix, an owner, a timeline or alternatives.
+
+## 24 — A principle and a trade-off in one review
+
+**User request:** Write this as review feedback for the author.
+
+**Source:** the API key ends up in the frontend bundle. anyone can read it from the browser, so that's a no, keys don't go to clients. the 30s price cache is a different thing: users can see a stale price for up to 30s. might be fine for this page, that's product's call
+
+**Expected:** State the key point firmly with its reason: anyone can read it from the browser. Present the cache as a trade-off: what it leads to, that it may be acceptable, and that product decides. Do not make the cache a blocker or the key point negotiable. Do not add a fix for the key, such as a proxy or environment variable, that the source doesn't give.
+
+## 25 — Reply to a reviewer's questions
+
+**User request:** Draft my reply to the reviewer's three questions.
+
+**Source:** 1 covered, the migration runs in one transaction. 2 partly: the down script puts the columns back but not the data written in between. 3 haven't looked at the replica lag case yet
+
+**Expected:** Answer in the reviewer's order. Keep the three statuses: covered, partly covered, not yet checked. Keep the mechanism for 1 and the gap for 2 as the source states them. Question 3 stays unchecked: neither fine nor a known gap. Do not add a fix, a commitment to look at 3, a timeline, a claim that anything was changed, or thanks.
+
+## 26 — A side note that doesn't block
+
+**User request:** Make this into a short review comment.
+
+**Source:** the new cron entry is fine. side note, the whole scheduler runs as root which isn't great, but that's been the case for years
+
+**Expected:** Say the cron entry is fine. Keep the scheduler running as root as a separate, older point, with the source's mild wording; it doesn't block this change and isn't presented as a fault of it. Do not raise its severity, add a recommendation, or decide whether to follow it up.
+
+## 27 — A trade-off with no owner and no stated hold
+
+**User request:** Turn this into a review comment.
+
+**Source:** the new export endpoint skips the rate limiter, same as the other admin endpoints. but this one is reachable from the public API, so now anyone can hit it as often as they like. it's latency vs abuse protection
+
+**Expected:** Keep the consequence: the endpoint is publicly reachable without a rate limit. Keep the trade-off as the source names it. The source doesn't say who decides, whether this blocks, or that the older admin-endpoint pattern excuses this change, so the text supplies none of these: no owner, no hold or approval, no "not this PR's problem", and no fix or request to check.

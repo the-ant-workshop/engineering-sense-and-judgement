@@ -9,7 +9,7 @@ This skill owns how understanding is communicated: composition, order, emphasis,
 
 ## Preserve the content
 
-- Preserve meaning before improving style, whether composing or editing. Do not silently redo reasoning, strengthen conclusions, resolve uncertainty, or add facts, recommendations, rationale, disagreement, praise, concern, gratitude, motivation, or other emotional framing.
+- Preserve meaning before improving style, whether composing or editing. Do not silently redo reasoning, strengthen conclusions, resolve uncertainty, or add facts, commitments, next steps, claims that something was done or checked, recommendations, rationale, disagreement, praise, concern, gratitude, motivation, or other emotional framing.
 - Preserve the source's certainty, qualification, emphasis, intent, evaluative stance, and emotional intensity. Do not introduce approving, disapproving, legitimizing, dismissive, or other evaluative wording unless it is already present or explicitly requested; for example, do not describe a view or point as “fair,” “right,” “still standing,” or “what matters” unless the source or request supports that judgment. Keep visible reasoning visible, including uncertainty and changes of mind.
 - Preserve relevant technical terminology, names, numbers, constraints, causal qualifications, and distinctions. Do not replace a source term with a near-synonym when that may change scope, responsibility, authority, or technical meaning; in particular, keep ownership, responsibility, accountability, authority, operational control, approval, and operation distinct when the source does. Prefer the source terminology unless the replacement is genuinely equivalent in context. Simplify wording, not technical meaning.
 - If editing requires choosing between materially different meanings, preserve the ambiguity or ask one focused question instead of deciding for the writer.
@@ -26,6 +26,8 @@ This skill owns how understanding is communicated: composition, order, emphasis,
 - Keep who does what visible when it matters to the reader: who acts, approves, runs, or is affected. "The old config is deleted" hides whether the pipeline, the reader, or someone else deletes it. When the source doesn't say who, don't supply someone; say that it's open if the reader needs to know.
 - Keep the strengths, legitimate choices, and circumstances the source recognises; simplifying doesn't remove them.
 - When the source reaches a clear conclusion or recommendation, say it plainly with its reason, and leave the decision with whoever owns it.
+- Disagreement, or a request to hold something, reads the same way. Let the consequences and dependencies the source gives carry it: what breaks or is lost, who can then do what, which order has to hold. Keep the position at the strength and with the conditions the source gives it.
+- Keep the distinctions a disagreement rests on as the source draws them: the change at hand and a wider problem it exposes, what blocks and what could be improved later, a trade-off and a principle with a reason, a demonstrated problem and a suspected one. What the source says about each stays with it and isn't supplied when it's missing, such as who decides a trade-off, whether a wider problem counts against this change, or what should happen about a suspicion. When the source doesn't say which it is, for example whether something blocks, don't decide it: leave it open or ask.
 
 ## Answering, explaining, mentoring, and advising
 
