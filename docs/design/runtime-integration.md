@@ -54,7 +54,10 @@ The skill is the authoritative description of the method; load it when such work
 than working from this summary, and always when the user asks for it.
 
 - Scale depth to the actual risk and complexity. Trivial, isolated tasks (a local script, a typo,
-  a question about how something works) stay simple and need no skill load.
+  a question about how something works) stay simple and need no skill load. Isolation decides
+  that, not the size of the diff.
+- Your own implementation counts as changing, and verifying or choosing between proposed fixes
+  counts as reviewing. When the work moves from discussing into either, check again.
 - It grants no authority to act; project instructions, guardrails and permissions take precedence.
 
 ## Technical Lead
@@ -75,7 +78,8 @@ from this summary, and always when the user asks for it.
 
 Don't spawn `system-integrity-reviewer` or `finding-refuter` automatically; use them only when
 the user asks for them by name. One exception: when correcting a demonstrated defect that something relies on, invoke
-`system-integrity-reviewer` to examine the correction, as `system-integrity` describes.
+`system-integrity-reviewer` to examine the correction, as `system-integrity` describes, unless a qualifying independent
+examination of the same state against the same requirement is already part of the work.
 ```
 
 The foundation, skills and roles can be used without Codex or the external fixture harness. For current setup and verification, see [installation](../installation.md) or [manual integration](../manual-integration.md). The read-only `tools/runtime_sync.py check-install claude` checks the historical linked layout.
