@@ -202,7 +202,7 @@ def routing(selected, agents):
     if "system-integrity" in selected:
         lines.append("Use `system-integrity` when reviewing work or choosing between proposed fixes, diagnosing failures, changing shared things (your own implementation included, however small the diff) or deciding whether a change is safe to proceed.")
     if agents:
-        lines.append("Use `system-integrity-reviewer` or `finding-refuter` on explicit request. Also use the reviewer when correcting a demonstrated defect that something relies on, as System Integrity describes, unless a qualifying independent examination of the same state against the same requirement is already part of the work.")
+        lines.append("Use `system-integrity-reviewer` or `finding-refuter` on explicit request. Also use the reviewer when correcting a demonstrated defect that something relies on, as System Integrity describes, and for the one independent examination before acceptance that the chosen execution approach (Standard, or a project's policy) calls for, unless a qualifying independent examination of the same state against the same requirement is already part of the work.")
     else:
         lines.append("This selection installs no review agents. If independent examination is needed, use an available independent examiner or say what remains unverified.")
     return ("\n\n## Engineering Sense skill routing\n\n" + "\n".join(f"- {line}" for line in lines) + "\n").encode()

@@ -77,9 +77,12 @@ from this summary, and always when the user asks for it.
 ## Agents
 
 Don't spawn `system-integrity-reviewer` or `finding-refuter` automatically; use them only when
-the user asks for them by name. One exception: when correcting a demonstrated defect that something relies on, invoke
-`system-integrity-reviewer` to examine the correction, as `system-integrity` describes, unless a qualifying independent
-examination of the same state against the same requirement is already part of the work.
+the user asks for them by name. Two exceptions, both for `system-integrity-reviewer`, and only when no qualifying
+independent examination of the same state against the same requirement is already part of the work:
+
+- the correction of a demonstrated defect that something relies on, as `system-integrity` describes;
+- the one independent examination before acceptance that the chosen execution approach (Standard, or a project's
+  policy) calls for.
 ```
 
 The foundation, skills and roles can be used without Codex or the external fixture harness. For current setup and verification, see [installation](../installation.md) or [manual integration](../manual-integration.md). The read-only `tools/runtime_sync.py check-install claude` checks the historical linked layout.

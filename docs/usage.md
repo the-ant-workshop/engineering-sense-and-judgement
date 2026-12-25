@@ -6,7 +6,7 @@ Natural Technical Language preserves the author's voice and writes for the inten
 
 ## Review and refutation
 
-Ask for `system-integrity-reviewer` to examine a consequential change independently. Give it the target and the requirement. Ask for `finding-refuter` to test specific findings. Give it each claim, its location and its claimed consequence. The correction of a demonstrated defect that something relies on is the exception to explicit reviewer requests, as described in [System Integrity](../skills/system-integrity/SKILL.md).
+Ask for `system-integrity-reviewer` to examine a consequential change independently. Give it the target and the requirement. Ask for `finding-refuter` to test specific findings. Give it each claim, its location and its claimed consequence. The reviewer also runs without an explicit request in two cases, unless a qualifying independent examination already covers the same state and requirement: the correction of a demonstrated defect that something relies on, as described in [System Integrity](../skills/system-integrity/SKILL.md), and the one independent examination before acceptance that the Standard approach in the [foundation](../foundation.md) or a project's policy calls for.
 
 - The Codex roles inherit the parent session's sandbox, and that sandbox doesn't make them read-only: an execpolicy `allow` rule in `~/.codex/rules` runs a matching command outside it, even under `-s read-only`. Their read-only behaviour is by instruction only.
 

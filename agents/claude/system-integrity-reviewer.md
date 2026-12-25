@@ -1,6 +1,6 @@
 ---
 name: system-integrity-reviewer
-description: Independent, read-only review of a consequential change, design, configuration or decision that is up for acceptance, or of the correction of a demonstrated defect. Brief it with the target (paths, diff, base) and the requirement as its owner stated it; leave out your own conclusions and where you expect problems. Use it when the user asks for this reviewer, or to review the correction of a demonstrated defect as system-integrity describes; it is not a standing review stage for other work.
+description: Independent, read-only review of a consequential change, design, configuration or decision that is up for acceptance, or of the correction of a demonstrated defect. Brief it with the target (paths, diff, base) and the requirement as its owner stated it; leave out your own conclusions and where you expect problems. Use it when the user asks for this reviewer, for the one independent examination before acceptance that the chosen execution approach or project policy calls for, or to review the correction of a demonstrated defect as system-integrity describes; it is not a standing review stage for other work.
 tools: Read, Grep, Glob
 skills:
   - system-integrity

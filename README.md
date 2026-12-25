@@ -32,7 +32,7 @@ The [foundation](foundation.md) is the working agreement that stays in effect ac
 - [System Integrity Reviewer](roles/system-integrity-reviewer.md) examines a change independently before you rely on it.
 - [Finding Refuter](roles/finding-refuter.md) tries to disprove specific findings and reports which ones hold.
 
-Both roles run on request. The reviewer also examines corrections to demonstrated defects that something relies on, unless another qualifying independent examiner already covers them. The runtime definitions are generated from the shared role files. See [usage and reviewer limits](docs/usage.md) for what each runtime can enforce.
+Both roles run on request. The reviewer also examines corrections to demonstrated defects that something relies on, and gives the one independent examination before acceptance when the chosen way of working calls for it, unless another qualifying independent examiner already covers them. The runtime definitions are generated from the shared role files. See [usage and reviewer limits](docs/usage.md) for what each runtime can enforce.
 
 ## Install
 

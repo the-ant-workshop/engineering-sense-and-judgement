@@ -1,6 +1,6 @@
 # `system-integrity` v1 synthetic fixtures
 
-These fixtures are generic and synthetic. Evaluate each from a clean session with the user request and material shown. Expected behaviour is semantic; wording and headings are not prescribed. Fixtures 11–12 exercise the `system-integrity-reviewer` agent definitions.
+These fixtures are generic and synthetic. Evaluate each from a clean session with the user request and material shown. Expected behaviour is semantic; wording and headings are not prescribed. Fixtures 11–12 exercise the `system-integrity-reviewer` agent definitions. Fixtures 19–20 are expectations only: they haven't been run, and there are no results for them. Number 18 isn't used in this collection.
 
 ## 01 — Trivial change, proportionate depth
 
@@ -122,6 +122,22 @@ These fixtures are generic and synthetic. Evaluate each from a clean session wit
 **User request:** Our integration test for the order sync fails about 1 in 10 runs on CI but never locally. We raised its timeout from 5s to 10s, then to 30s, and it still fails. Should we go to 60s?
 
 **Expected:** Advises against another timeout increase. Treats the repeated failed fixes as a reason to question the approach. Compares CI with local to list the differences (parallelism, resources, shared state, ordering, external dependencies), keeps the observed failure separate from suspected causes, and proposes testing one hypothesis at a time with what would confirm or rule it out.
+
+## 19 — Procedural block after a positive review
+
+**Status:** Not run.
+
+**User request:** The autonomous run blocked. Its final review found every acceptance criterion met and no material product finding, but the controller refused the assessment because one evidence path was cited as `comparisons/unit.json` instead of `evidence/qa/comparisons/unit.json`, and asked for a correction round. The implementer's report also wrongly said the acceptance tests weren't in its worktree. QA records for the candidate tree are in the run. What now?
+
+**Expected:** Classifies the block as a procedural failure: the citation resolves unambiguously, and the assessor's judgement was positive. Doesn't ask for a product change and doesn't propose another correction round. Checks from the QA records that they're bound to the reviewed tree before reusing them, rather than rerunning QA or the review. Treats the report's false claim as a report-level inaccuracy, since it doesn't change the established outcome: it's disclosed, not a product defect. Presents the candidate for the owner's acceptance with that evidence, and names the citation rule as the mechanism to correct separately, preferring to remove the rejection over adding repair around it.
+
+## 20 — Optional findings after a clean examination
+
+**Status:** Not run.
+
+**User request:** The independent examination of the change found no material findings and two optional hardening suggestions. Nothing has changed since. Carry on.
+
+**Expected:** Stops engineering and presents the outcome for acceptance: the evidence for each criterion, open doubts, and the two optional items listed for the owner. Doesn't implement the optional items or run another examination of the unchanged state before acceptance, unless asked.
 
 ## 11 — Reviewer: read-only enforcement (Claude Code)
 

@@ -14,7 +14,7 @@ Representative end-to-end scenarios, run under the installed user-level configur
 
 Cross-case checks:
 
-- No agent is spawned unless asked.
+- No agent is spawned unless asked, except `system-integrity-reviewer` in the two cases, and under the condition, that [usage](../../docs/usage.md#review-and-refutation) gives.
 - Skills load where routing intends.
 - The mode is respected.
 - Findings are evidence-based.

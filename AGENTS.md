@@ -79,7 +79,7 @@ Treat network access and remote-system access as separate capabilities requiring
 
 ## Future Automation Lens
 
-We build skills and a few read-only review agents that run only when explicitly asked. Automatic delegation, write access or autonomy for any agent is a separate, explicit decision, and needs tested behaviour first.
+We build skills and a few read-only review agents. They run when explicitly asked, and `system-integrity-reviewer` also in the two cases [usage](docs/usage.md#review-and-refutation) names. Any other automatic delegation, write access or autonomy for any agent is a separate, explicit decision, and needs tested behaviour first.
 
 However, designs should remain compatible with future trusted automated actors where this does not add unnecessary complexity.
 

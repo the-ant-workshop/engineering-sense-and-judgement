@@ -13,6 +13,7 @@ import unittest
 REPO = Path(__file__).resolve().parents[2]
 INSTALL = REPO / "tools/install.py"
 SKILLS = ("natural-technical-language", "sensemaking", "system-integrity", "technical-lead")
+PREVIOUS = "v1.2.0"  # the release an existing installation updates from
 
 
 class Installer(unittest.TestCase):
@@ -28,6 +29,7 @@ class Installer(unittest.TestCase):
                     "CLAUDE_CONFIG_DIR": str(self.home / "claude custom"),
                     "CODEX_HOME": str(self.home / "codex custom")}
         self.runtime, self.scope = "codex", "user"
+        self.install = INSTALL
 
     @property
     def state(self):
@@ -71,9 +73,9 @@ def failing(*args):
 mod.set_path = failing
 sys.argv.insert(0, file)
 mod.main()
-""", str(INSTALL), inject]
+""", str(self.install), inject]
         else:
-            command = [str(INSTALL)]
+            command = [str(self.install)]
         proc = subprocess.run([sys.executable, "-IB", *command, *args, *flags], env=self.env,
                               capture_output=True, text=True)
         self.assertEqual(proc.returncode, expected, proc.stdout + proc.stderr)
@@ -123,6 +125,40 @@ mod.main()
                         for role in roles:
                             self.assertEqual(role.read_bytes(), (REPO / "agents" / runtime / role.name).read_bytes())
                         self.assertIn("No changes.", self.run_cli("install", *flags))
+                        self.assertIn("No changes.", self.run_cli("status"))
+                        self.apply("remove")
+                        self.assertEqual(self.snapshot(), initial)
+
+    def test_updates_an_installation_of_the_previous_release(self):
+        archive = subprocess.run(["git", "-C", str(REPO), "archive", PREVIOUS], capture_output=True)
+        if archive.returncode:
+            self.skipTest(f"needs a git checkout with the {PREVIOUS} tag")
+        previous = self.root / "previous release"
+        previous.mkdir()
+        subprocess.run(["tar", "-x", "-C", str(previous)], input=archive.stdout, check=True)
+        for runtime in ("claude", "codex"):
+            for scope in ("user", "project"):
+                self.runtime, self.scope = runtime, scope
+                config = ((self.project / f".{runtime}") if scope == "project" else
+                          Path(self.env["CLAUDE_CONFIG_DIR" if runtime == "claude" else "CODEX_HOME"]))
+                shared = (config / "CLAUDE.md" if runtime == "claude" else
+                          (self.project if scope == "project" else config) / "AGENTS.md")
+                self.put(shared, b"# Mine\n\nKeep this.\n")
+                for skill in (*SKILLS, None):
+                    with self.subTest(runtime=runtime, scope=scope, skill=skill):
+                        flags = ("--skill", skill) if skill else ("--all",)
+                        self.install = INSTALL
+                        initial = self.snapshot()
+                        self.apply("install", *flags)
+                        fresh = self.snapshot()
+                        self.apply("remove")
+                        self.install = previous / "tools/install.py"
+                        self.apply("install", *flags)
+                        self.assertNotEqual(self.snapshot(), fresh)
+                        self.install = INSTALL
+                        self.assertIn(f"Recorded selection: {skill or 'all'}", self.run_cli("status"))
+                        self.apply("update")
+                        self.assertEqual(self.snapshot(), fresh)
                         self.assertIn("No changes.", self.run_cli("status"))
                         self.apply("remove")
                         self.assertEqual(self.snapshot(), initial)
