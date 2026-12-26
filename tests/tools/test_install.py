@@ -13,7 +13,7 @@ import unittest
 REPO = Path(__file__).resolve().parents[2]
 INSTALL = REPO / "tools/install.py"
 SKILLS = ("natural-technical-language", "sensemaking", "system-integrity", "technical-lead")
-PREVIOUS = "v1.2.0"  # the release an existing installation updates from
+PREVIOUS = ("v1.2.0", "v1.3.0")  # releases an existing installation updates from
 
 
 class Installer(unittest.TestCase):
@@ -129,13 +129,20 @@ mod.main()
                         self.apply("remove")
                         self.assertEqual(self.snapshot(), initial)
 
-    def test_updates_an_installation_of_the_previous_release(self):
-        archive = subprocess.run(["git", "-C", str(REPO), "archive", PREVIOUS], capture_output=True)
+    def test_updates_an_installation_of_a_previous_release(self):
+        for release in PREVIOUS:
+            with self.subTest(release=release):
+                self.check_update_from(release)
+
+    def check_update_from(self, release):
+        archive = subprocess.run(["git", "-C", str(REPO), "archive", release], capture_output=True)
         if archive.returncode:
-            self.skipTest(f"needs a git checkout with the {PREVIOUS} tag")
-        previous = self.root / "previous release"
+            self.skipTest(f"needs a git checkout with the {release} tag")
+        previous = self.root / f"previous release {release}"
         previous.mkdir()
         subprocess.run(["tar", "-x", "-C", str(previous)], input=archive.stdout, check=True)
+        files = lambda root, *paths: {f.relative_to(root): f.read_bytes() for p in paths for f in
+                                      ([root / p] if (root / p).is_file() else (root / p).rglob("*")) if f.is_file()}
         for runtime in ("claude", "codex"):
             for scope in ("user", "project"):
                 self.runtime, self.scope = runtime, scope
@@ -154,10 +161,17 @@ mod.main()
                         self.apply("remove")
                         self.install = previous / "tools/install.py"
                         self.apply("install", *flags)
-                        self.assertNotEqual(self.snapshot(), fresh)
+                        sources = ["foundation.md", "tools/install.py",
+                                   *([f"skills/{skill}"] if skill else ["skills", f"agents/{runtime}"])]
+                        changed = files(previous, *sources) != files(REPO, *sources)
+                        self.assertTrue(changed or skill)  # a complete installation has something to update
+                        self.assertEqual(self.snapshot() != fresh, changed)
                         self.install = INSTALL
                         self.assertIn(f"Recorded selection: {skill or 'all'}", self.run_cli("status"))
-                        self.apply("update")
+                        if changed:
+                            self.apply("update")
+                        else:
+                            self.assertIn("No changes.", self.run_cli("update"))
                         self.assertEqual(self.snapshot(), fresh)
                         self.assertIn("No changes.", self.run_cli("status"))
                         self.apply("remove")
