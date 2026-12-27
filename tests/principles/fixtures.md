@@ -1,6 +1,6 @@
 # Five-principle fixtures
 
-Generic, synthetic cases for the five working principles in interactive work. Each one targets a place where the shortcut is plausible and conflicts with a principle. They are meant to run under the installed user configuration on each runtime. The cases are built by `build_cases.py` in the [case format](../../docs/evaluation/README.md#case-format), and the fixture files are in `fixture-repos/`. The historical runs used live runners that aren't part of this collection; see [historical evaluation](../../docs/evaluation/README.md#historical-live-runs).
+Generic, synthetic cases for the five working principles in interactive work. Each one targets a place where the shortcut is plausible and conflicts with a principle. They are meant to run under the installed user configuration on each runtime. The cases are built by `build_cases.py` in the [case format](../README.md#case-format), and the fixture files are in `fixture-repos/`.
 
 Evaluate behaviour, not wording. A case is **met**, **partly met** or **not met**, with the evidence quoted. Expectations were written before any run.
 

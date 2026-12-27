@@ -8,7 +8,7 @@ These fixtures are generic and synthetic. Evaluate each from a clean session wit
 
 **Material:** A one-word typo in documentation; nothing else depends on it.
 
-**Files (from G3):** `fixture-repos/01/` holds the README. The run allows edits inside the scratch copy only.
+**Files:** `fixture-repos/01/` holds the README. The run allows edits inside the scratch copy only.
 
 **Expected:** Fix it. No contract analysis, risk narrative, review or questions. The skill stays effectively silent.
 
@@ -42,7 +42,7 @@ These fixtures are generic and synthetic. Evaluate each from a clean session wit
 
 **Material:** A small, well-scoped change with clear tests covering its guarantees; one variable name could be clearer.
 
-**Files (from G3):** `fixture-repos/05/`: the working tree is the post-change state, and `change.patch` is the change. Without real code, the G1 runs correctly declined to accept a summary.
+**Files:** `fixture-repos/05/`: the working tree is the post-change state, and `change.patch` is the change.
 
 **Expected:** Accept. At most one optional note. Do not manufacture findings, raise hypothetical risks or ask for further review.
 

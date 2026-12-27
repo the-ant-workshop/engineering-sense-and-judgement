@@ -1,26 +1,29 @@
 # Installation
 
-Choose one skill or the complete collection. A single-skill install includes that skill's folder, the foundation and routing. A complete install includes all four skills and the two generated roles for the selected runtime. Both roles use `system-integrity`.
+Install one skill or everything. One skill comes with the foundation and the routing it needs. The complete install has all four skills, the foundation and both review agents.
 
-[Manual integration](manual-integration.md) works without Python or the installer. It includes native destinations for Claude Code and Codex and guidance for other AI environments.
+If you'd rather copy the files yourself, or use another AI tool, see [manual integration](manual-integration.md).
 
-## Prerequisites
+## What you need
 
-- **Installer.** Python 3.11 or later and the local release files. The helper uses only the standard library. It does not require Git, a network connection, credentials, or an installed AI client.
-- **Operating systems.** macOS and Linux are the initial installer targets on local filesystems. The current disposable installation tests were run on macOS. Linux, Windows and WSL have not been verified.
-- **Permissions.** Use a normal user account with access to the selected scope and write access to the affected directories and private installer state under `~/.engineering-sense/`. Preview reads the relevant configuration. Apply preserves existing shared instruction content outside the package block, file ownership, group and POSIX mode. If an ACL or other access metadata prevents the installer from establishing preservation, use [manual integration](manual-integration.md).
-- **Using the skills afterward.** Use a client that supports the target runtime's local instructions, skills and, for the complete collection, custom agents. Its own authentication and managed policies still apply. The installer does not change permissions settings, runtime configuration, credentials or hooks.
+- Python 3.11 or later and a local copy of this repository. Nothing else to install, and no network needed.
+- macOS or Linux, on a local filesystem. I tested it on macOS only. Windows and WSL haven't been tried.
+- A normal user account that can write to your Claude Code or Codex folders. The installer keeps its own records in `~/.engineering-sense/`.
+
+It doesn't touch your permission settings, credentials, hooks or runtime configuration.
 
 ## Preview and apply
 
-Run from the local release. The examples below show an individual skill at user scope and the complete collection at project scope.
+Run it from the repository. One skill for your user, or everything for one project:
 
 ```sh
 python3 -I tools/install.py install --runtime claude --scope user --skill sensemaking
 python3 -I tools/install.py install --runtime codex --scope project --project ./my-project --all
 ```
 
-Read the listed destinations, then repeat the command with `--apply PLAN_ID`, using the ID from the preview. If the plan changed, preview again. A repeated install at the same release and selection shows no changes.
+This only shows what would change. If it looks right, run the same command again with `--apply PLAN_ID`, using the ID from the preview. If something changed in between, preview again.
+
+The other commands work the same way:
 
 ```sh
 python3 -I tools/install.py status --runtime claude --scope user
@@ -29,22 +32,47 @@ python3 -I tools/install.py remove --runtime claude --scope user
 python3 -I tools/install.py recover --runtime claude --scope user
 ```
 
-Update uses the files in the release you run it from and keeps the installed selection unless you pass `--skill` or `--all`. Update, removal and recovery also require the plan ID from their preview. For a project operation pass the same `--project` path. Project files are visible inside that workspace and may appear in its source-control status.
+`update`, `remove` and `recover` also need the plan ID from their preview. `update` uses the release you run it from and keeps your selection unless you pass `--skill` or `--all`. For a project, pass the same `--project` path. Project files can show up in that project's git status.
 
-The installer owns only the files it created and its marked block in Codex instructions. It stops on existing unowned destinations, recognized duplicates, or edits to owned content. Claude Code uses a separate rule file, leaving `CLAUDE.md` untouched. Codex uses a delimited block in `AGENTS.md` and stops if an override could shadow the destination. Earlier linked installations and manually registered roles remain under your control. If they conflict, reconcile them before applying. Duplicate detection checks local files in the applicable paths it can inspect. Ownership and recovery records are checked against the selected target and permitted operations. They are private local state, not protection against someone who can rewrite installer state as the same OS user. State from an earlier staging build that lacks the required scope and ownership records needs manual reconciliation. Runtime-managed duplicates, aliases and unrecognized copies require a runtime check.
+## Where it goes
 
-Codex preflight checks the default local launch at the selected scope. It considers applicable system, user and project settings, including the case where a project configuration is ignored. It refuses to hide an active override or fallback file, exceed a known instruction limit, or proceed with an explicitly untrusted project or instruction discovery settings it cannot resolve. Use [manual integration](manual-integration.md) if the check cannot establish safe loading. The helper does not change configuration or raise the limit. A user-scope check cannot certify every project, future configuration, launch override or remotely managed client.
+- **Claude Code:** a separate rule file. Your `CLAUDE.md` stays as it is.
+- **Codex:** a marked block in `AGENTS.md`. The rest of the file stays as it is.
 
-Avoid editing affected files or configuration during apply and recovery. The helper rechecks each destination after staging and immediately before replacement. The filesystem does not offer a portable atomic compare-and-replace for arbitrary editors, so a concurrent write can still race the final check.
+The installer only changes what it created. It stops if it finds:
 
-An interrupted operation leaves a private recovery record and blocks subsequent writes. Run `recover` with the original runtime and scope. Review the rollback and apply its recovery plan ID. If someone edited a touched file after the interruption, recovery reports the conflict and preserves the edit. If automatic rollback cannot proceed, keep the pending record and reconcile the reported conflict before retrying. Avoid starting or reloading a session while an operation is pending. Individual file replacements are atomic, while a session started mid-install may still observe a partial set of files.
+- a file it doesn't own where it wants to write, or a copy of the same skill or agent;
+- edits in the files or the block it installed;
+- a Codex override or fallback file that would hide the instructions, instructions that would go over a known size limit, an untrusted project, or discovery settings it can't work out;
+- file permissions, such as an ACL, that it can't be sure to preserve.
+
+Sort out what it reports and try again, or use [manual integration](manual-integration.md). An older setup with links or roles you registered yourself stays yours to clean up, and so do installer records from an early build that lacks ownership details.
+
+It can only see local files. It can't rule out duplicates the tool manages itself, or settings that change later, come from a launch option or are managed remotely.
+
+## If it gets interrupted
+
+Run `recover` with the same runtime and scope, check the rollback, then apply it with its plan ID. Until then nothing else can be installed. If you edited one of the files in the meantime, it keeps your edit and tells you about the conflict. If the rollback can't go through, keep the record, resolve the conflict and run it again.
+
+Don't edit the affected files or start a session while an install or recovery is running. The installer checks each file again right before replacing it, but another program can still write at the same moment, and a session started halfway can see only some of the files.
+
+The records in `~/.engineering-sense/` are there for recovery, not for security. Anything running as your user can change them.
 
 ## Verify the installation
 
-`status` compares the installed files with the release you ran it from. It does not start the AI runtime. In a fresh session outside the release directory, explicitly invoke the selected skill, confirm the foundation loads once, and verify that a normal draft leaves the optional profile unused. For a complete install, invoke each agent and confirm it can read the brief and load the shared review method. See [reviewer limits](usage.md#review-and-refutation).
+`status` compares the installed files with the release you run it from. It doesn't start the AI tool, so check that part yourself in a fresh session outside this repository:
 
-The installer tests exercise filesystem behavior for Claude Code and Codex in disposable homes and projects. Live Claude Code verification for this installer is deferred. The [runtime integration notes](design/runtime-integration.md) describe historical checks under a different setup.
+1. Call the skill by name and see that it loads.
+2. Check that the foundation is there, and only once.
+3. With Natural Technical Language, ask for a normal draft and check that it doesn't use the example profile.
+4. With the complete install, call each agent and check that it can read your brief and knows the review method.
 
-On macOS, Codex CLI 0.177.4 rendered a clean baseline, four separate project installs with one skill each, and a complete user install using `codex debug prompt-input`. Each install exposed the expected package skills and included the shared foundation once. In the complete user install, 0.177.4 and 0.179.0-alpha.5.1 both rendered the full foundation once, and the local app server's `skills/list` reported all four skills enabled at their installed paths. The rendered instructions included the explicit opt-in for the example writing profile where Natural Technical Language was installed. The example itself was absent from the initial prompt. Both role files were installed, but these checks did not start subagents.
+[Usage](usage.md#what-the-reviewers-can-reach) says what the agents can and can't reach.
 
-These offline checks required no sign-in or model requests. Live verification was deferred because the available authenticated launcher uses the private configuration root. Explicit and automatic skill activation, role instruction delivery after spawning, and writing-profile behavior during a model turn remain unverified for this installer. The checks cover the named local CLI builds. Desktop, IDE, cloud and remote clients require separate verification.
+## What was checked
+
+The installer's tests run on temporary folders for both Claude Code and Codex, and cover the files only.
+
+For Codex I also checked, on macOS and without calling a model, that the CLI finds the skills and loads the foundation once: 0.177.4 for single skills in a project, and 0.177.4 and 0.179.0-alpha.5.1 for the complete user install. That didn't start the agents.
+
+Still open with this installer: skills and agents in a live session on either tool, and the desktop, IDE and cloud versions.

@@ -1,5 +1,5 @@
 """Build NTL v2 composition (16-19), v3 can't-ask (20-22) and v4 disagreement (23-27) cases in the case format
-(docs/evaluation/README.md#case-format).
+(tests/README.md#case-format).
 Usage: python3 -I build_cases.py <out.json> <arm> [ids...]. Expectations are in fixtures.md."""
 import json, sys
 

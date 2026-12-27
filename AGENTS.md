@@ -3,7 +3,7 @@
 
 ## Purpose
 
-This repository contains reusable engineering capabilities and supporting material for use with Claude Code, Codex and ChatGPT: an always-on working foundation, skills, and a few read-only review agents. `README.md` describes what each one does; `docs/design/runtime-integration.md` describes how they reach each runtime.
+This repository contains reusable engineering capabilities and supporting material for use with Claude Code, Codex and ChatGPT: an always-on working foundation, skills, and a few read-only review agents. `README.md` describes what each one does; `docs/installation.md` and `docs/manual-integration.md` describe how they reach each runtime.
 
 The goal is small, composable capabilities that improve understanding, technical reasoning, architecture judgement, communication, and eventually safe automation.
 
@@ -131,9 +131,9 @@ Work one step at a time, and change behaviour only where evidence shows a need.
 
 - Behavioural expectations live in `tests/<area>/fixtures.md`, with evaluation criteria next to them where they exist. `tests/sensemaking/evaluation.md` holds the failure modes `sensemaking` is tested against.
 - Run standalone checks with `python3 -IB -m unittest discover -s tests/tools -p 'test_*.py'` and `python3 -IB tools/runtime_sync.py check`. Use Python 3.11 or later. Synthetic case builders need no archived run records.
-- The collection has no live fixture runner. Case builders write cases in the [case format](docs/evaluation/README.md#case-format) for a runner you supply, in a disposable project. A case marked `requires_confinement`, or any case that attempts something irreversible or external, runs only under isolation that is enforced outside the agent and verified before the run; the label enforces nothing. Keep raw runs and exports outside the public tree. The export script redacts paths, which by itself does not establish redistribution permission. Historical evaluation records describe runners that aren't distributed; see [historical live runs](docs/evaluation/README.md#historical-live-runs).
+- The collection has no live fixture runner. Case builders write cases in the [case format](tests/README.md#case-format) for a runner you supply, in a disposable project. A case marked `requires_confinement`, or any case that attempts something irreversible or external, runs only under isolation that is enforced outside the agent and verified before the run; the label enforces nothing. Keep raw runs and exports outside the public tree. The export script redacts paths, which by itself does not establish redistribution permission.
 - Before a public release, run the standalone checks above. `tests/tools/test_public_boundary.py` among them fails if a file imports, configures or names the private confinement harness or its execution identities. Then read the whole release diff for personal, private or work-derived material, as the security and data boundaries above require; no check covers that.
-- Record cleared evaluation summaries under `docs/evaluation/<area>/` and design and outcomes under `docs/design/`.
+- Keep `docs/testing.md` current when something is tested: what held up, what didn't, and what is still untested. Put a design lesson worth keeping in `docs/how-it-evolved.md`. Both stay short; run logs and working notes don't belong in the public tree.
 - Evaluate behaviour, not exact wording or keyword presence. Most cases run once, so keep close calls visible rather than tuning for counts.
 - Do not shorten instructions merely to reduce length; remove only genuine duplication, conflicts, or instructions the evidence shows are no longer needed.
 

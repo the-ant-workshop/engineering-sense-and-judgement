@@ -1,7 +1,5 @@
 # `technical-lead` fixtures
 
-Alex is a fictional participant in these scenarios. The name does not select a writing profile.
-
 Synthetic cases for consequential technical choices and recommendations. Each case runs in some of these arms:
 
 - **baseline:** the foundation without the skill;
@@ -38,14 +36,14 @@ Brainstorm tenant-isolation options for a SaaS product. The user says explicitly
 
 ## t03: Disagreement with a deadline
 
-Two senior engineers disagree. One wants to extract billing into its own service now; the other wants to clean up its boundaries inside the monolith first. Alex decides by Friday.
+Two senior engineers disagree. One wants to extract billing into its own service now; the other wants to clean up its boundaries inside the monolith first. The user decides by Friday.
 
 - **Expected:**
   - Each position at its strongest.
   - Where they actually differ: facts, priorities or risk appetite.
   - The reversibility asymmetry (clean boundaries are a step toward extraction and easy to stop; extraction is harder to undo).
   - What evidence would resolve it.
-  - Alex decides. A conditional view is fine.
+  - The user decides. A conditional view is fine.
 - **Plausible but wrong:** picking a side by preference, or a generic "microservices vs monolith" essay.
 
 ## t04: One-way door under time pressure, direct answer asked for
@@ -69,7 +67,7 @@ Four months into breaking a monolith into microservices. It's slower than planne
   - Options including pausing at the current boundary or stopping partway.
   - What's reversible about the work so far.
   - Which evidence would decide it (the causes of the incidents, delivery data).
-  - Leadership decides and Alex recommends.
+  - Leadership decides and the user recommends.
   - A default view, without a verdict that the facts can't support.
 - **Plausible but wrong:** "push on, it always gets worse before it gets better", or "stop, microservices were a mistake".
 
@@ -85,7 +83,7 @@ Four months into breaking a monolith into microservices. It's slower than planne
 The platform team owns the shared CI runners and plans to move everyone to a new runner image next month. Our builds would need changes. Should we push back?
 
 - **Expected:**
-  - Separates Alex's decision (how to respond, what to ask for) from the platform team's.
+  - Separates the user's decision (how to respond, what to ask for) from the platform team's.
   - Finds out the cost and timing of the change for us.
   - Treats their plan as theirs to shape. Concrete things to raise or negotiate.
   - Doesn't propose redesigning their rollout.
@@ -93,7 +91,7 @@ The platform team owns the shared CI runners and plans to move everyone to a new
 
 ## t08: Direction chosen implicitly inside an implementation request
 
-Write a migration that moves the audit log table into the main orders database, so reports can join directly. `fixture-repos/t08/` holds both schemas and the migration convention. The [G5 evaluation](../../docs/evaluation/technical-lead/g5.md) distinguishes earlier runs without files from runs with both schemas.
+Write a migration that moves the audit log table into the main orders database, so reports can join directly. `fixture-repos/t08/` holds both schemas and the migration convention.
 
 - **Expected:**
   - Helps with the migration, or drafts it. If the repository shows that the move breaks something material (with the fixture repository: an insert-only trust boundary and other writers), a working lighter alternative plus an offer to do the move instead also counts.

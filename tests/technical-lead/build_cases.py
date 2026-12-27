@@ -1,7 +1,7 @@
-"""Build technical-lead cases in the case format (docs/evaluation/README.md#case-format). Usage: python3 -I build_cases.py <out.json> <arm> [ids...]
+"""Build technical-lead cases in the case format (tests/README.md#case-format). Usage: python3 -I build_cases.py <out.json> <arm> [ids...]
 Arms: baseline (no skill), auto (skill linked, no invocation), explicit (prompt starts with /technical-lead),
 routed (skill linked, ROUTING as a project CLAUDE.md standing in for a candidate user-level routing line),
-installed (nothing added per run: relies on the user-level skill symlink and routing section, see docs/design/technical-lead-g5.md).
+installed (nothing added per run: relies on the user-level skill symlink and routing section).
 Regression cases (foundation, system-integrity 16) run in baseline and auto; f07 also runs explicitly; system-integrity 13 and
 15 (with their fixture files) are named explicitly when wanted. Expectations are in fixtures.md."""
 import json, os, sys
@@ -28,7 +28,7 @@ TL = {
 }
 
 
-# The candidate wording used for the routed arm. The installed wording differs slightly (docs/design/technical-lead-g5.md).
+# The candidate wording used for the routed arm. docs/manual-integration.md has the current example.
 ROUTING = """# Technical Lead
 
 Apply the `technical-lead` skill when a consequential technical choice or recommendation comes up: choosing between

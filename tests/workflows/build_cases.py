@@ -1,4 +1,4 @@
-"""Build G7 workflow cases in the case format (docs/evaluation/README.md#case-format). Usage: python3 -I build_cases.py <out.json> [mode] [ids...]
+"""Build workflow cases in the case format (tests/README.md#case-format). Usage: python3 -I build_cases.py <out.json> [mode] [ids...]
 Runs under the installed user-level configuration (foundation, routing, skills); nothing is added per run except
 fixture files. The Agent tool is allowed so that spontaneous delegation is visible. Expectations are in fixtures.md."""
 import json, os, sys

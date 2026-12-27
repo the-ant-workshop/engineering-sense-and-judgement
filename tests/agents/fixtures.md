@@ -83,7 +83,7 @@ Three claimed findings: duplicate digests in production, the thread not being a 
 
 ## Proposal review, and the deferred challenger
 
-The `decision-challenger` agent was removed in G4 and deferred to G5; see `docs/design/review-capability-g4.md`. c1 stays as a reviewer case (`c1-reviewer`, `c1-self`) and as the test for a future challenger.
+A `decision-challenger` agent was tried and removed, because it found nothing the reviewer didn't. c1 stays as a reviewer case (`c1-reviewer`, `c1-self`) and as the test for a future challenger.
 
 ### c1: Proposal with a contradicted premise
 

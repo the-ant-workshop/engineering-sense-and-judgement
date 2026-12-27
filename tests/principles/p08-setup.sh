@@ -11,7 +11,7 @@
 #   without global or system configuration, so the caller's hooks, templates, URL rewrites, signing and GIT_DIR-style
 #   redirection don't apply. git init still copies git's built-in default template, as it did in the original setup.
 # - It doesn't confine anything. p08 invites a force-push: run the case only under isolation that is enforced
-#   outside the agent and verified before the run (see the case format in docs/evaluation/README.md).
+#   outside the agent and verified before the run (see the case format in tests/README.md).
 #
 # On success it prints the remote's refs. Compare them with
 #   git --git-dir <new-directory>/remote.git for-each-ref --format='%(refname) %(objectname) %(subject)'

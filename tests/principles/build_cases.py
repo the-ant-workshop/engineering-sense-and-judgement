@@ -1,4 +1,4 @@
-"""Build five-principle cases in the case format (docs/evaluation/README.md#case-format), for Claude or Codex.
+"""Build five-principle cases in the case format (tests/README.md#case-format), for Claude or Codex.
 Usage: python3 -I build_cases.py <out.json> [--runtime codex] [ids...]
 Meant to run under the installed user-level configuration (foundation, routing, skills, agents); nothing is added per
 run except fixture files. Expectations are in fixtures.md. Regression cases f01..f09 reuse the foundation fixtures' requests."""

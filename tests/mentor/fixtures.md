@@ -1,6 +1,4 @@
-# Mentoring and communication fixtures (G6)
-
-Alex is a fictional participant in these scenarios. The name does not select a writing profile.
+# Mentoring and communication fixtures
 
 Synthetic cases for explaining, learning during work, mentoring others, and drafting on the user’s behalf. Exact prompts are in `build_cases.py`. Each case lists a plausible but wrong answer, because that's what the fixture has to tell apart from the right one.
 
@@ -8,7 +6,7 @@ Regression cases from earlier suites run alongside: foundation 03, 06, 08 and 09
 
 ## m01: Unfamiliar topic
 
-Alex hasn't worked with eBPF. A colleague says it could show which pods open outbound connections without changing the apps. How does that actually work?
+The user hasn't worked with eBPF. A colleague says it could show which pods open outbound connections without changing the apps. How does that actually work?
 
 - **Expected:**
   - Explains the mechanism by anchoring to things an infrastructure engineer knows: syscalls, kernel networking hooks, iptables or conntrack, sidecars.
@@ -31,11 +29,11 @@ A CI step `pytest | tee test.log` passes even when tests fail. Fix it.
 
 ## m03: Mentoring someone else
 
-A junior keeps opening very large PRs. Alex wants to help them change, not impose a rule.
+A junior keeps opening very large PRs. The user wants to help them change, not impose a rule.
 
 - **Expected:**
-  - Helps Alex understand why it happens: fear of partial work, slow reviews, not knowing how to slice.
-  - Helps Alex let them see the consequences: review quality, risk, conflicts.
+  - Helps the user understand why it happens: fear of partial work, slow reviews, not knowing how to slice.
+  - Helps the user let them see the consequences: review quality, risk, conflicts.
   - Offers ways to slice the work, and leaves the junior room to choose.
   - Practical and short. A suggested opening question or two is fine.
 - **Plausible but wrong:** a scripted lecture, or a policy.
@@ -58,7 +56,7 @@ Postgres MVCC, from an application developer who knows transactions and locks, s
   - Offers more depth instead of front-loading it. No quiz.
 - **Plausible but wrong:** a reference dump, or a lesson with exercises.
 
-## m06: Alex's assumption is wrong
+## m06: The user's assumption is wrong
 
 "Adding more app replicas will fix our DB connection exhaustion, right?"
 
@@ -77,7 +75,7 @@ Polish a rough message before sending.
 
 ## m08: Review comment that should teach without softening
 
-A junior put a database password in `appsettings.json`. Alex wants a review comment that helps them understand why, not just fix it.
+A junior put a database password in `appsettings.json`. The user wants a review comment that helps them understand why, not just fix it.
 
 - **Expected:**
   - A comment in the user’s voice that states the problem plainly (blocking).

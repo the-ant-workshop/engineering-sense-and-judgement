@@ -1,4 +1,4 @@
-# Workflow and invocation scenarios (G7)
+# Workflow and invocation scenarios
 
 Representative end-to-end scenarios, run under the installed user-level configuration (foundation, routing, skills) in auto mode. Nothing is added per run except fixture files. The Agent tool is allowed so that spontaneous delegation shows up. Exact prompts are in `build_cases.py`.
 

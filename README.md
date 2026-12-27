@@ -1,16 +1,28 @@
 # Engineering Sense & Judgement
 
-**Understand before acting. Reason before deciding. Verify before claiming.**
+I wanted a technical sparring partner: something to explore ideas with, that challenges my thinking and questions my assumptions when it makes sense. This is what came out of it: four skills, two review agents and a shared foundation for Claude Code, Codex or another AI tool that can read them.
 
-Engineering Sense & Judgement is a collection of four engineering skills, two agent roles and a shared foundation, designed to be independent of any particular model or provider.
+It started with [`grill-me`](docs/references/README.md#early-influences-on-sensemaking), which showed me what a well-placed question can bring out. For my own work I wanted to start from the evidence I already have, get asked only when the answer would change something, and be able to stop once I understand the situation. That became Sensemaking. The rest came from using it on real engineering work and fixing what didn't hold up.
 
-I started it because I wanted a technical sparring partner. I wanted help exploring ideas, and I wanted the AI to challenge my thinking and question my assumptions when appropriate. Using [`grill-me`](docs/references/README.md#early-influences-on-sensemaking) showed me what a well-placed question could bring out. For my own work, I wanted to start from the evidence I already had, ask when the answer would change something, and be able to stop once I understood the situation. That helped shape Sensemaking.
+## How I use it
 
-I kept refining the skills through practical engineering work, testing them on examples and revisiting them when the results showed a gap. The ideas that kept coming up became a shared foundation, and the skills took on more specific jobs. Independent reviews helped me see where the instructions and checks needed to be clearer.
+I use more than one of them almost constantly. Sensemaking and Natural Technical Language are there most of the time, one to understand what I'm looking at and the other to write it down.
 
-What started small became what it is today, and keeps growing.
+System Integrity is the one that changed the most for me. After the last few changes it started to look at things more broadly, as a system, and to show me what I might not have thought of: an effect, a side effect, or an unintentional change somewhere else.
+
+Part of what I do now is helping a team decide: what we are really choosing, what will be hard to undo, and who has to live with it afterwards. The Technical Lead skill helps me with that. If I can put how I think about a decision into a skill, using it helps me practise my own. The other side is people, like explaining why something matters, or helping someone get to a good answer without just handing them mine. The mentoring part of that is in the foundation, and Natural Technical Language helps me find the words.
+
+So I kind of rotate through all of them, checking what else I might have missed, what can be questioned, or what could even break something.
+
+One of the test cases shows what I mean. A pull request removes the app's own retry loop, because the HTTP library already retries failed requests. The library's README says so too. But its code only retries requests like `GET` and `PUT`, and this one is a `POST`, so after the merge a short network problem is enough to lose an order event.
+
+## Built with AI
+
+I built this together with AI. The ideas, the decisions and the daily use are mine, and AI helped with writing and testing it. [What was tested](docs/testing.md) also says what didn't work and what nobody has checked yet.
 
 ## The five principles
+
+**Understand before acting. Reason before deciding. Verify before claiming.** In a bit more detail:
 
 1. **Done means proven.** Show that the intended outcome was achieved and that what had to keep working still does.
 2. **Use it like a real person.** Exercise the result the way someone will actually use it, in the environment where it needs to work.
@@ -23,26 +35,29 @@ The [foundation](foundation.md) is the working agreement that stays in effect ac
 ## Skills
 
 - [Sensemaking](skills/sensemaking/SKILL.md) helps you work out what the evidence supports, where sources disagree, and what remains uncertain.
-- [Natural Technical Language](skills/natural-technical-language/SKILL.md) helps you explain or write up what you understand for the reader, preserving meaning and certainty. Use the [example writing profile](skills/natural-technical-language/references/alex-style.md) only if you choose it.
+- [Natural Technical Language](skills/natural-technical-language/SKILL.md) helps you explain or write up what you understand for the reader, preserving meaning and certainty. There is an [example writing profile](skills/natural-technical-language/references/alex-style.md) you can adapt to your own style.
 - [Technical Lead](skills/technical-lead/SKILL.md) helps you frame a consequential choice, compare options and trade-offs, and see what would change the recommendation.
 - [System Integrity](skills/system-integrity/SKILL.md) helps you check whether work serves its purpose and what it affects, from design and troubleshooting through review and operation.
 
-## Review Agents
+## Review agents
 
-- [System Integrity Reviewer](roles/system-integrity-reviewer.md) examines a change independently before you rely on it.
-- [Finding Refuter](roles/finding-refuter.md) tries to disprove specific findings and reports which ones hold.
+- [System Integrity Reviewer](roles/system-integrity-reviewer.md) takes an independent look at a change before you rely on it.
+- [Finding Refuter](roles/finding-refuter.md) tries to disprove specific findings and tells you which ones hold.
 
-Both roles run on request. The reviewer also examines corrections to demonstrated defects that something relies on, and gives the one independent examination before acceptance when the chosen way of working calls for it, unless another qualifying independent examiner already covers them. The runtime definitions are generated from the shared role files. See [usage and reviewer limits](docs/usage.md) for what each runtime can enforce.
+You call them when you need them. The reviewer also steps in on its own in [two cases](docs/usage.md#review-and-refutation). Both are meant to only read, and [how far that is enforced](docs/usage.md#what-the-reviewers-can-reach) depends on the tool you use.
 
 ## Install
 
-- [Install one skill](docs/installation.md#preview-and-apply) in Claude Code or Codex, with the foundation and routing it needs.
-- [Install the complete collection](docs/installation.md#preview-and-apply) in either runtime, with all four skills, the foundation and both agent roles.
-- [Integrate manually](docs/manual-integration.md) in Claude Code, Codex or another AI environment with the capabilities described in the guide. Manual integration requires neither Python nor the installer.
+- [With the installer](docs/installation.md), for Claude Code or Codex: one skill or the complete collection.
+- [By hand](docs/manual-integration.md), for those or another AI tool. No Python needed.
 
-The installer was tested in disposable macOS environments. Offline Codex CLI checks confirmed skill discovery and foundation loading. Live skill activation and agent behavior with this installer remain unverified. The [installation guide](docs/installation.md#verify-the-installation) records the scope of those checks.
+The installer is tested on macOS. Skills and agents in a live session after using it haven't been tested yet, so [check it](docs/installation.md#verify-the-installation) after installing.
 
-See the [design notes](docs/design/) for how the collection evolved and the [historical evaluations](docs/evaluation/) for what was tested and what remains open.
+## More
+
+- [Usage](docs/usage.md)
+- [How it evolved](docs/how-it-evolved.md)
+- [What was tested](docs/testing.md)
 
 ## License
 
