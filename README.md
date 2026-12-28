@@ -14,11 +14,13 @@ Part of what I do now is helping a team decide: what we are really choosing, wha
 
 So I kind of rotate through all of them, checking what else I might have missed, what can be questioned, or what could even break something.
 
-One of the test cases shows what I mean. A pull request removes the app's own retry loop, because the HTTP library already retries failed requests. The library's README says so too. But its code only retries requests like `GET` and `PUT`, and this one is a `POST`, so after the merge a short network problem is enough to lose an order event.
+What I find particularly valuable is when AI challenges something that initially looks reasonable, whether it is an assumption, an engineering decision or an implementation. Sometimes the most useful outcome is not a better implementation, but recognising that we are approaching the problem in the wrong way.
 
 ## Built with AI
 
-I built this together with AI. The ideas, the decisions and the daily use are mine, and AI helped with writing and testing it. [What was tested](docs/testing.md) also says what didn't work and what nobody has checked yet.
+The collection itself is also a result of working with AI. It continues to evolve through everyday use, experimentation, disagreements and lessons learned along the way.
+
+The evaluation records reflect that journey, including what worked, what didn't and what remains unverified.
 
 ## The five principles
 
