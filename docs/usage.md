@@ -15,10 +15,12 @@ Ask for `system-integrity-reviewer` when you want an independent look at a chang
 
 Ask for `finding-refuter` when you already have findings and want to know which ones hold. Give it each claim, where it is, and what it's supposed to cause.
 
-The reviewer also runs without being asked in two cases, unless an independent examination of the same state against the same requirement is already part of the work:
+The reviewer also runs without being asked in two cases:
 
 - after correcting a demonstrated defect that something relies on, as [System Integrity](../skills/system-integrity/SKILL.md) describes;
-- for the one examination before acceptance that the Standard approach in the [foundation](../foundation.md), or your project's policy, calls for.
+- once before acceptance, when the Standard approach in the [foundation](../foundation.md) or your project's policy calls for an independent examination.
+
+It doesn't when the work already includes an independent examination of the same state against the same requirement.
 
 ## What the reviewers can reach
 

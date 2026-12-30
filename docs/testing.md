@@ -13,7 +13,7 @@ Most cases ran once or twice, and I mostly relied on the AI's own assessment of 
 
 ## What didn't, or not fully
 
-- **Claude on the same correction case.** With the reviewer it found all the places, but only 1 of 3 Sonnet runs, and not the one Opus run, produced code that worked on the Python version the case uses. Those sessions couldn't run the code. In two later batches with a shell, none of the six did. The tests couldn't be run there either, and only two of the six called the reviewer.
+- **Claude on the same correction case.** With the reviewer it found all the places, but the code usually didn't work on the Python version the case uses. It worked in one of three Sonnet runs and not in the one Opus run. Those sessions couldn't run the code. Six later runs had a shell, and none of them produced working code either. The tests couldn't be run there, and only two of the six called the reviewer.
 - **The skills don't always find more.** A capable model often finds the planted problem without them. What they add is mostly discipline: naming what was reviewed, what wasn't checked, and what really blocks.
 - **The review agents don't find more than a careful self-review** when both start fresh. Their value is that they don't carry the conversation that built the thing.
 - **Length.** Explanations of a bigger topic still come out long.

@@ -4,6 +4,8 @@ I wanted a technical sparring partner: something to explore ideas with, that cha
 
 It started with [`grill-me`](docs/references/README.md#early-influences-on-sensemaking), which showed me what a well-placed question can bring out. For my own work I wanted to start from the evidence I already have, get asked only when the answer would change something, and be able to stop once I understand the situation. That became Sensemaking. The rest came from using it on real engineering work and fixing what didn't hold up.
 
+I developed this collection around my own engineering experience and the way I like to work. Working with AI is part of that.
+
 ## How I use it
 
 I use more than one of them almost constantly. Sensemaking and Natural Technical Language are there most of the time, one to understand what I'm looking at and the other to write it down.
@@ -12,34 +14,24 @@ System Integrity is the one that changed the most for me. After the last few cha
 
 Part of what I do now is helping a team decide: what we are really choosing, what will be hard to undo, and who has to live with it afterwards. The Technical Lead skill helps me with that. If I can put how I think about a decision into a skill, using it helps me practise my own. The other side is people, like explaining why something matters, or helping someone get to a good answer without just handing them mine. The mentoring part of that is in the foundation, and Natural Technical Language helps me find the words.
 
-So I kind of rotate through all of them, checking what else I might have missed, what can be questioned, or what could even break something.
-
-What I find particularly valuable is when AI challenges something that initially looks reasonable, whether it is an assumption, an engineering decision or an implementation. Sometimes the most useful outcome is not a better implementation, but recognising that we are approaching the problem in the wrong way.
-
-## Built with AI
-
-The collection itself is also a result of working with AI. It continues to evolve through everyday use, experimentation, disagreements and lessons learned along the way.
-
-The evaluation records reflect that journey, including what worked, what didn't and what remains unverified.
+So I kind of rotate through all of them, checking what else I might have missed, what can be questioned, or what could even break something. And sometimes I realise that we are approaching the problem in the wrong way.
 
 ## The five principles
 
-**Understand before acting. Reason before deciding. Verify before claiming.** In a bit more detail:
-
 1. **Done means proven.** Show that the intended outcome was achieved and that what had to keep working still does.
 2. **Use it like a real person.** Exercise the result the way someone will actually use it, in the environment where it needs to work.
-3. **The builder never grades.** Test your own work. Use an independent examination of the underlying evidence to inform the decision owner's acceptance.
+3. **The builder never grades.** Test your own work, then get an independent examination of the evidence behind it. Accepting it is still up to whoever owns the decision.
 4. **Guard the one-way doors.** Before doing something hard to undo, check what depends on it, whether it can be restored, and who has the authority to decide.
 5. **Every correction becomes a check.** Fix the cause and keep a check that would catch the same problem again.
 
-The [foundation](foundation.md) is the working agreement that stays in effect across tasks. The skills build on it for particular kinds of work.
+The [foundation](foundation.md) has the full version and always applies. The skills add to it for particular kinds of work.
 
 ## Skills
 
-- [Sensemaking](skills/sensemaking/SKILL.md) helps you work out what the evidence supports, where sources disagree, and what remains uncertain.
-- [Natural Technical Language](skills/natural-technical-language/SKILL.md) helps you explain or write up what you understand for the reader, preserving meaning and certainty. There is an [example writing profile](skills/natural-technical-language/references/alex-style.md) you can adapt to your own style.
-- [Technical Lead](skills/technical-lead/SKILL.md) helps you frame a consequential choice, compare options and trade-offs, and see what would change the recommendation.
-- [System Integrity](skills/system-integrity/SKILL.md) helps you check whether work serves its purpose and what it affects, from design and troubleshooting through review and operation.
+- [Sensemaking](skills/sensemaking/SKILL.md): what the evidence supports, where sources disagree, and what remains uncertain.
+- [Natural Technical Language](skills/natural-technical-language/SKILL.md): explaining or writing up what you understand for the reader, without changing its meaning or certainty. There is an [example writing profile](skills/natural-technical-language/references/alex-style.md) you can adapt to your own style.
+- [Technical Lead](skills/technical-lead/SKILL.md): framing a consequential choice, comparing the options and trade-offs, and seeing what would change the recommendation.
+- [System Integrity](skills/system-integrity/SKILL.md): whether work serves its purpose and what it affects, from design and troubleshooting through review and operation.
 
 ## Review agents
 
@@ -53,7 +45,7 @@ You call them when you need them. The reviewer also steps in on its own in [two 
 - [With the installer](docs/installation.md), for Claude Code or Codex: one skill or the complete collection.
 - [By hand](docs/manual-integration.md), for those or another AI tool. No Python needed.
 
-The installer is tested on macOS. Skills and agents in a live session after using it haven't been tested yet, so [check it](docs/installation.md#verify-the-installation) after installing.
+I've only tested the installer on macOS. I haven't tried the skills and agents in a live session after using it yet, so [check them](docs/installation.md#verify-the-installation) after installing.
 
 ## More
 

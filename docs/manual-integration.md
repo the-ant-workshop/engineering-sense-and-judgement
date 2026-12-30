@@ -1,20 +1,33 @@
 # Manual integration
 
-Use the collection's Markdown instructions and the integration points your environment provides. You can do this with a file manager and text editor. No Python or installer is needed.
+You don't need Python or the installer for this, only a file manager and a text editor. Copy the files, put them where your AI tool reads its instructions, and check that they loaded. For Claude Code and Codex, the folders are [listed below](#native-folders-for-claude-code-and-codex).
 
 ## Load the foundation
 
-Load [foundation.md](../foundation.md) once through the environment's persistent instructions, or supply it explicitly for the current session. Preserve the environment's existing instructions and their authority. Check that the full foundation reaches the session and that a second copy has not also been loaded. In an environment without a persistent instruction mechanism, repeat this step for each session that needs it.
+1. Add [foundation.md](../foundation.md) to the instructions your tool loads in every session. If it has no place for that, give it the file at the start of each session that needs it.
+2. Leave the instructions you already have in place, and don't change which ones take precedence.
+3. Check in a session that the whole foundation is there, and only once.
 
 ## Add a skill
 
-Copy the whole [skill folder](../skills/), including `SKILL.md` and any `references/`. If your environment discovers Agent Skills folders, use its discovery location and invoke the selected skill explicitly the first time. Otherwise supply the relevant `SKILL.md` with the task and make the referenced files available. If relative paths cannot resolve, attach the reference the skill calls for. Install only the routing and capabilities you intend to use. The [example writing profile](../skills/natural-technical-language/references/alex-style.md) is optional and applies only when explicitly selected.
+1. Copy the whole [skill folder](../skills/), including `SKILL.md` and `references/` if there is one.
+2. If your tool finds Agent Skills folders by itself, put the copy where it looks for them, and call the skill by name the first time.
+3. If it doesn't, give it the `SKILL.md` together with the task, and make the files it refers to available. If the tool can't follow the relative paths, attach the reference the skill asks for.
+
+Only add the skills you want to use, and the routing for those. The [example writing profile](../skills/natural-technical-language/references/alex-style.md) is optional and only applies when you ask for it.
 
 ## Adapt the review roles
 
-Use the [canonical role definitions](../roles/) as the source for an adapter. Both roles use `system-integrity`. Fill the skill slot with how the reviewer receives that skill, and the capability slot with what the environment actually permits. Keep the role's input, evidence and output requirements. Give the reviewer a fresh context and a brief with the target and the applicable requirement or findings. Keep the reviewer verdict distinct from the decision owner's approval.
+For Claude Code and Codex you can copy the ready-made versions from the table below. For another tool, start from the [role definitions](../roles/). Both roles use `system-integrity`.
 
-A role instruction can require read-only conduct. An enforced boundary requires actual tool and permission controls. If isolated context, relevant evidence or the necessary controls are unavailable, say what the reviewer could not establish. You can use a separate human examiner when the environment cannot provide an independent reviewer.
+1. Replace `{{skills}}` with how the reviewer gets that skill.
+2. Replace `{{capabilities}}` with what your tool really allows the reviewer to do.
+3. Keep what the role says about its input, evidence and output.
+4. Start the reviewer in a fresh context. Give it the target, and the requirement or the findings it should check.
+
+The reviewer's verdict isn't an approval. That stays with whoever owns the decision.
+
+Telling a role to only read doesn't enforce it. For that you need actual tool and permission controls. If the reviewer can't get a separate context, the evidence it needs or those controls, say what it couldn't establish. If your tool can't give you an independent reviewer, a person can do the review instead.
 
 ## Native folders for Claude Code and Codex
 
@@ -27,9 +40,11 @@ A role instruction can require read-only conduct. An enforced boundary requires 
 | User roles | Copy [generated Claude definitions](../agents/claude/) to `~/.claude/agents/` | Copy [generated Codex definitions](../agents/codex/) to `~/.codex/agents/` |
 | Project roles | Copy to `.claude/agents/` | Copy to `.codex/agents/` |
 
-Use your configured Claude or Codex configuration root where it differs from the defaults. Codex may load `AGENTS.override.md` ahead of `AGENTS.md`. Review the active instructions before merging. See the [example routing](#example-routing) below and include only the entries matching the installed components. Avoid duplicate names across scopes. To remove a manual install, remove the copies and instruction text you added.
+If you changed the Claude or Codex configuration folder, use yours instead of the defaults. Codex may load `AGENTS.override.md` ahead of `AGENTS.md`, so check which instructions are active before you merge anything.
 
-These destinations describe local integrations. Start a fresh session and check delivery of the foundation, skill references and reviewer instructions before relying on them. This procedure can be applied to another AI environment without asserting that the environment has been tested.
+Then add the [routing](#example-routing) for what you installed. Don't use the same skill or agent name in both your user and project folders. To remove everything later, delete the copies and the text you added.
+
+These folders are for local use. Start a fresh session and check that the foundation, the skill references and the reviewer instructions all reach it before you rely on them. The same steps should also fit another AI tool, but don't take that as tested.
 
 ## Example routing
 
