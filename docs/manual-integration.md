@@ -37,7 +37,7 @@ Telling a role to only read doesn't enforce it. For that you need actual tool an
 | Project skill folders | `.claude/skills/` | `.agents/skills/` |
 | User foundation | An unscoped rule in `~/.claude/rules/` or an import from `~/.claude/CLAUDE.md` | Merge into the active global `AGENTS.md` instructions |
 | Project foundation | An unscoped rule in `.claude/rules/` or an import from the project's `CLAUDE.md` | Merge into the project's active `AGENTS.md` instructions |
-| User roles | Copy [generated Claude definitions](../agents/claude/) to `~/.claude/agents/` | Copy [generated Codex definitions](../agents/codex/) to `~/.codex/agents/` |
+| User roles | Copy [Claude agent definitions](../agents/claude/) to `~/.claude/agents/` | Copy [Codex agent definitions](../agents/codex/) to `~/.codex/agents/` |
 | Project roles | Copy to `.claude/agents/` | Copy to `.codex/agents/` |
 
 If you changed the Claude or Codex configuration folder, use yours instead of the defaults. Codex may load `AGENTS.override.md` ahead of `AGENTS.md`, so check which instructions are active before you merge anything.
